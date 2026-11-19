@@ -30,7 +30,7 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
   "mcpServers": {
     "guardian": {
       "command": "npx",
-      "args": ["-y", "guardian-mcp"],
+      "args": ["-y", "@useshirley/guardian-mcp"],
       "env": {
         "GUARDIAN_API_KEY": "sk_live_your_key_here"
       }
@@ -41,12 +41,12 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
 
 ### Cursor / Claude Code / other MCP clients
 
-Same shape — a stdio server. Command `npx -y guardian-mcp`, with `GUARDIAN_API_KEY`
+Same shape — a stdio server. Command `npx -y @useshirley/guardian-mcp`, with `GUARDIAN_API_KEY`
 in the environment.
 
 ```bash
 # Claude Code
-claude mcp add guardian -e GUARDIAN_API_KEY=sk_live_your_key_here -- npx -y guardian-mcp
+claude mcp add guardian -e GUARDIAN_API_KEY=sk_live_your_key_here -- npx -y @useshirley/guardian-mcp
 ```
 
 ## Configuration
