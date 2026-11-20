@@ -1,6 +1,6 @@
 {
   "name": "@useshirley/guardian-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Guardian MCP server — give your AI agent durable memory and governed, provable decisions. Exposes recall, signal, and outcome as MCP tools.",
   "type": "module",
   "bin": {

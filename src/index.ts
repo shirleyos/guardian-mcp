@@ -20,6 +20,11 @@ import { z } from "zod";
 
 const API_URL = (process.env.GUARDIAN_API_URL ?? "https://guardian.useshirley.com").replace(/\/+$/, "");
 const API_KEY = process.env.GUARDIAN_API_KEY;
+// Optional workload domain (e.g. "engineering"). When set, recall is scoped to
+// precedents learned under this domain and emitted signals are tagged with it —
+// so one tenant can host an isolated workload (a coding agent) without its recall
+// pulling the tenant's other-domain (e.g. sales) memory. Omit for the whole tenant.
+const DOMAIN = process.env.GUARDIAN_DOMAIN;
 
 if (!API_KEY) {
   console.error(
@@ -105,7 +110,7 @@ server.registerTool(
   },
   async ({ query, entity_id, limit }) => {
     try {
-      return ok(await api("GET", `/v2/recall?${qs({ q: query, entity_id, limit })}`));
+      return ok(await api("GET", `/v2/recall?${qs({ q: query, entity_id, limit, domain: DOMAIN })}`));
     } catch (e) {
       return fail(e);
     }
@@ -146,7 +151,13 @@ server.registerTool(
       if (source_type) body.source_type = source_type;
       if (entity_id) body.entity_id = entity_id;
       if (thread_id) body.thread_id = thread_id;
-      if (metadata) body.metadata = metadata;
+      const md: Json = { ...(metadata ?? {}) };
+      if (DOMAIN) {
+        const dc = { ...((md.domain_config as Json) ?? {}) };
+        if (dc.domain === undefined) dc.domain = DOMAIN; // don't override a caller-set domain
+        md.domain_config = dc;
+      }
+      if (Object.keys(md).length) body.metadata = md;
       return ok(await api("POST", "/v2/signal", body));
     } catch (e) {
       return fail(e);

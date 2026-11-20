@@ -55,6 +55,7 @@ claude mcp add guardian -e GUARDIAN_API_KEY=sk_live_your_key_here -- npx -y @use
 |---|---|---|---|
 | `GUARDIAN_API_KEY` | yes | — | Your Guardian API key (`X-API-Key`). Scopes every call to your tenant. |
 | `GUARDIAN_API_URL` | no | `https://guardian.useshirley.com` | Override to point at another environment. |
+| `GUARDIAN_DOMAIN` | no | — | Workload domain (e.g. `engineering`). When set, `recall` is scoped to this domain's memory and emitted signals are tagged with it — so one tenant can run an isolated workload (e.g. a coding agent) without recall pulling its other-domain (e.g. sales) memory. |
 
 ## Local development
 
