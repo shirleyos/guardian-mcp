@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shirleyos/guardian-mcp",
-  "description": "Governed memory for AI agents: recall the decision that worked, with a win/loss track record.",
-  "version": "0.2.3",
+  "description": "Durable, governed memory for AI agents: recall the decision that worked, with a win/loss track record.",
+  "version": "0.2.4",
   "repository": {
     "url": "https://github.com/shirleyos/guardian-mcp",
     "source": "github"
@@ -11,7 +11,7 @@
     {
       "registryType": "npm",
       "identifier": "@useshirley/guardian-mcp",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {
