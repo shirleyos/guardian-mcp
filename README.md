@@ -62,7 +62,7 @@ claude mcp add guardian -e GUARDIAN_API_KEY=sk_grd_live_your_key_here -- npx -y 
 ```bash
 npm install
 npm run build
-GUARDIAN_API_KEY=sk_live_... npm start   # speaks MCP over stdio
+GUARDIAN_API_KEY=sk_grd_live_... npm start   # speaks MCP over stdio
 ```
 
 ## Notes
