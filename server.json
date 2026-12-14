@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.shirleyos/guardian-mcp",
+  "description": "Give your AI agent durable memory and governed, provable decisions — recall what actually worked (with a win/loss track record), act, and report the outcome so the next decision is sharper. Exposes recall, signal, and outcome as MCP tools.",
+  "version": "0.2.2",
+  "repository": {
+    "url": "https://github.com/shirleyos/guardian-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registry_type": "npm",
+      "identifier": "@useshirley/guardian-mcp",
+      "version": "0.2.2",
+      "transport": { "type": "stdio" },
+      "environment_variables": [
+        {
+          "name": "GUARDIAN_API_KEY",
+          "description": "Your Guardian API key — get one free (25,000 signals, no card) at https://portal.useshirley.com. Scopes every call to your tenant.",
+          "is_required": true,
+          "is_secret": true
+        },
+        {
+          "name": "GUARDIAN_API_URL",
+          "description": "Override the API base URL. Defaults to https://guardian.useshirley.com.",
+          "is_required": false,
+          "is_secret": false
+        },
+        {
+          "name": "GUARDIAN_DOMAIN",
+          "description": "Optional workload domain used to scope recall and tag signals (e.g. engineering, support), so one tenant can run isolated workloads.",
+          "is_required": false,
+          "is_secret": false
+        }
+      ]
+    }
+  ]
+}

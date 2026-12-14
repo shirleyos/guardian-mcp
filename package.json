@@ -1,7 +1,15 @@
 {
   "name": "@useshirley/guardian-mcp",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Guardian MCP server — give your AI agent durable memory and governed, provable decisions. Exposes recall, signal, and outcome as MCP tools.",
+  "homepage": "https://www.useshirley.com/developers.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shirleyos/guardian-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shirleyos/guardian-mcp/issues"
+  },
   "type": "module",
   "bin": {
     "guardian-mcp": "dist/index.js"
