@@ -32,7 +32,7 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
       "command": "npx",
       "args": ["-y", "@useshirley/guardian-mcp"],
       "env": {
-        "GUARDIAN_API_KEY": "sk_live_your_key_here"
+        "GUARDIAN_API_KEY": "sk_grd_live_your_key_here"
       }
     }
   }
@@ -46,7 +46,7 @@ in the environment.
 
 ```bash
 # Claude Code
-claude mcp add guardian -e GUARDIAN_API_KEY=sk_live_your_key_here -- npx -y @useshirley/guardian-mcp
+claude mcp add guardian -e GUARDIAN_API_KEY=sk_grd_live_your_key_here -- npx -y @useshirley/guardian-mcp
 ```
 
 ## Configuration
